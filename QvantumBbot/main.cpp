@@ -15,16 +15,11 @@
 #include <array>
 
 #pragma comment(lib, "winhttp.lib")
-
-// ============================================================================
-// 1. ASOSIY SOZLAMALAR (O'ZINGIZNIKINI YOZING)
-// ============================================================================
+]
 const std::string BOT_TOKEN = "BU_YERGA_BOT_TOKEN_QOYING";
 const long long ADMIN_ID = 123456789; // @userinfobot dan olingan ID raqamingiz
 
-// ============================================================================
-// 2. TEZKOR RAM KESH VA MA'LUMOTLAR BAZASI
-// ============================================================================
+]]
 struct Track {
     std::string id;
     std::string title;
@@ -90,9 +85,6 @@ public:
 
 BotStorage storage;
 
-// ============================================================================
-// 3. YORDAMCHI FUNKSIYALAR
-// ============================================================================
 std::string urlEncode(const std::string& value) {
     std::ostringstream escaped;
     escaped.fill('0');
@@ -141,9 +133,8 @@ std::string extractJsonString(const std::string& json, const std::string& key, s
     return result;
 }
 
-// ============================================================================
-// 4. TELEGRAM API BILAN ISHLASH (WINHTTP + CURL UPLOAD)
-// ============================================================================
+\
+
 std::string tgApiGet(const std::string& method, const std::string& params = "") {
     std::wstring wHost = L"api.telegram.org";
     std::string path = "/bot" + BOT_TOKEN + "/" + method + (params.empty() ? "" : "?" + params);
@@ -197,9 +188,7 @@ void sendMessage(long long chatId, const std::string& text, const std::string& r
     tgApiGet("sendMessage", params);
 }
 
-// ============================================================================
-// 5. MUSIQA QIDIRISH VA YUKLASH MANTIQI
-// ============================================================================
+
 void handleSearch(long long chatId, const std::string& query) {
     tgApiGet("sendChatAction", "chat_id=" + std::to_string(chatId) + "&action=typing");
 
@@ -279,9 +268,7 @@ runCommand(cmd);
 tgUploadMedia(chatId, mp4File, "video");
 std::remove(mp4File.c_str());
 }
-// ============================================================================
-// 6. ASOSIY DASTUR (LONG POLLING LOOP)
-// ============================================================================
+
 int main() {
 SetConsoleOutputCP(CP_UTF8);
 std::cout << "🚀 Qvantum Music C++ Engine ishga tushirilmoqda..." << std::endl;
