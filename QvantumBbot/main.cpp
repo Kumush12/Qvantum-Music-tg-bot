@@ -17,7 +17,7 @@
 #pragma comment(lib, "winhttp.lib")
 ]
 const std::string BOT_TOKEN = "BU_YERGA_BOT_TOKEN_QOYING";
-const long long ADMIN_ID = 123456789; // @userinfobot dan olingan ID raqamingiz
+const long long ADMIN_ID = 123456789; 
 
 ]]
 struct Track {
